@@ -1,0 +1,22 @@
+:root { --primary-color:#E50914; --secondary-color:#FF3C38; --white-color:#fff; --transition:all .3s ease; }
+html { scroll-behavior: smooth; }
+body { background-color:#0D0D0D; color:#fff; font-family:'Segoe UI',sans-serif; overflow-x:hidden; }
+h1,h2,h3 { color:#fff; }
+a { color:#E50914; }
+a:hover { color:#FF3C38; }
+button { background-color:#E50914; color:#fff; }
+button:hover { background-color:#FF3C38; }
+section { scroll-margin-top:72px; position:relative; }
+.btn-primary:hover, .btn-secondary:hover { color:#fff; box-shadow:0 10px 20px rgba(229,9,20,.3); }
+.hero-section { margin:0 auto; max-width:1200px; padding:4rem 1.5rem; }
+.hero-section .container { width:100%; gap:2rem; }
+.about-section h2 { font-size:2rem; }
+.about-tagline { color:#E50914; }
+.skills-section { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }
+.skills-section h4 { color:#E50914; }
+.skills-group { background:#171717; border:1px solid #2a2a2a; border-radius:12px; padding:1.25rem; }
+.skills-group h4 { display:block; }
+.skills-group ul { padding-left:1.2rem; margin:0; }
+@media (max-width:992px) { .hero-section .container { flex-direction:column; } .hero-left { margin-bottom:1rem; } }
+@media (max-width:576px) { .hero-buttons { align-items:center; } .hero-title { font-size:2.4rem; } .image-wrapper { width:min(300px,80vw); height:min(300px,80vw); } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .hero-image { animation:none; } }
