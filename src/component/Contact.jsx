@@ -1,21 +1,26 @@
 import React from 'react';
+import { safeUrl } from '../lib/safeUrl';
 import './Contacts.css';
 
-// Replace with Queen's own details.
-const EMAIL = 'okekechukwudalu92@gmail.com';
-const LINKS = [
-  ['Email', EMAIL, `mailto:${EMAIL}`],
-  ['Instagram', 'De Archer', 'https://instagram.com/okekechukwudalu92'],
-  ['YouTube', 'okekechukwudalu92', 'https://youtube.com/okekechukwudalu92'],
-  ['WhatsApp', 'Chat on WhatsApp', 'https://wa.me/+2347088796985'],
-];
+const handleOf = (url) => '@' + url.replace(/\/+$/, '').split('/').pop();
 
-const Contact = () => {
+const Contact = ({ content }) => {
+  const { email, whatsapp, instagram, youtube, name } = content;
+  const wa = (whatsapp || '').replace(/\D/g, '');
+  const ig = safeUrl(instagram);
+  const yt = safeUrl(youtube);
+  const LINKS = [
+    email && ['Email', email, `mailto:${email}`],
+    ig && ['Instagram', handleOf(ig), ig],
+    yt && ['YouTube', handleOf(yt), yt],
+    wa && ['WhatsApp', 'Chat on WhatsApp', `https://wa.me/${wa}`],
+  ].filter(Boolean);
+
   const send = (e) => {
     e.preventDefault();
-    const { name, email, message } = Object.fromEntries(new FormData(e.target));
-    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Project enquiry from ' + name)}&body=${body}`;
+    const { name: n, email: from, message } = Object.fromEntries(new FormData(e.target));
+    const body = encodeURIComponent(`${message}\n\n${n}\n${from}`);
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent('Project enquiry from ' + n)}&body=${body}`;
   };
 
   return (
@@ -37,7 +42,7 @@ const Contact = () => {
           <button type="submit">Send email</button>
         </form>
       </div>
-      <footer>© {new Date().getFullYear()} Njoku Queen Ujunwa</footer>
+      <footer>© {new Date().getFullYear()} {name}</footer>
     </section>
   );
 };

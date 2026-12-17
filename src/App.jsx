@@ -5,19 +5,19 @@ import Hero from './component/Hero';
 import About from './component/About';
 import Projects from './component/Projects';
 import Contact from './component/Contact';
+import { usePortfolio } from './hooks/usePortfolio';
 import './App.css'
 
-
 function App() {
+  const { content, projects, photos } = usePortfolio();
   return (
     <>
       <BackgroundShapes />
       <Navbar />
-      <Hero />   
-      <About />  
-      <Projects/>
-      <Contact></Contact>
-      {/* Add HeroSection here next */}
+      <Hero content={content} photos={photos} />
+      <About content={content} />
+      <Projects projects={projects} />
+      <Contact content={content} />
     </>
   );
 }
