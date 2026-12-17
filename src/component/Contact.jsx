@@ -7,7 +7,7 @@ const LINKS = [
   ['Email', EMAIL, `mailto:${EMAIL}`],
   ['Instagram', 'De Archer', 'https://instagram.com/okekechukwudalu92'],
   ['YouTube', 'okekechukwudalu92', 'https://youtube.com/okekechukwudalu92'],
-  ['WhatsApp', 'Chat on WhatsApp', 'https://wa.me/2347026390428'],
+  ['WhatsApp', 'Chat on WhatsApp', 'https://wa.me/+2347088796985'],
 ];
 
 const Contact = () => {
