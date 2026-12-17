@@ -10,3 +10,4 @@
 .tool-tags { display:flex; flex-wrap:wrap; gap:.5rem; list-style:none; }
 .tool-tags li { font-size:.8rem; padding:.2rem .7rem; border:1px solid #3a3a3a; border-radius:99px; color:#ddd; }
 .watch { margin-top:auto; padding-top:.5rem; font-weight:600; }
+.project-thumb { width:calc(100% + 3rem); margin:0 -1.5rem; aspect-ratio:16/9; object-fit:cover; display:block; }

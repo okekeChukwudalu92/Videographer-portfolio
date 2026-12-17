@@ -17,7 +17,7 @@ const ProfilePictureRotator = ({ images }) => {
   return (
     
       <img
-        src={images[currentIndex]}
+        src={images[currentIndex % images.length]}
         alt="Profile"
         className="fade-in hero-image"
       />
