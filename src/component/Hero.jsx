@@ -24,7 +24,7 @@ const Hero = ({ content, photos }) => (
         </div>
       </div>
       <div className="hero-right">
-        <div className="image-wrapper"><ProfilePictureRotator images={photos} /></div>
+        <div className="image-wrapper"><ProfilePictureRotator images={photos} alt={`Portrait of ${content.name}`} /></div>
       </div>
     </div>
   </section>
