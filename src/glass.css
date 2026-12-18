@@ -1,0 +1,91 @@
+/* Glass layer. Loaded last so it wins over the component styles.
+   Rule of thumb: only TOP-LEVEL surfaces blur; nested ones are plain tints
+   (nested backdrop-filter renders badly). */
+:root {
+  --glass-fill: linear-gradient(155deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+  --glass-border: rgba(255,255,255,.14);
+  --glass-edge: inset 0 1px 0 rgba(255,255,255,.18);
+  --glass-shadow: 0 14px 40px rgba(0,0,0,.45);
+  --glass-blur: blur(18px) saturate(150%);
+}
+
+/* Background: soft light orbs for the glass to refract (same red/teal as before). */
+.bg-elements .triangle { display: none; }
+.bg-elements .circle, .bg-elements .square { border-radius: 50%; opacity: .6; }
+.circle-1 { background: radial-gradient(circle at 35% 35%, var(--primary-color), transparent 68%); }
+.circle-2 { background: radial-gradient(circle at 35% 35%, var(--accent-color), transparent 68%); }
+.square-1 { background: radial-gradient(circle at 35% 35%, var(--secondary-color), transparent 68%); }
+.square-2 { background: radial-gradient(circle at 35% 35%, var(--accent-color), transparent 68%); }
+
+/* Navbar */
+.navbar {
+  background: rgba(13,13,13,.55);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 8px 30px rgba(0,0,0,.35);
+}
+
+/* Hero: glass frame behind the rotating photo (the photo keeps floating over it) */
+.image-wrapper::before {
+  content: ""; position: absolute; inset: -14px; z-index: 1; border-radius: 30px;
+  background: var(--glass-fill); border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow), var(--glass-edge);
+}
+.btn-secondary {
+  color: #fff; background: rgba(255,255,255,.06); border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+
+/* About */
+.about-content {
+  padding: 2.5rem; border-radius: 24px;
+  background: var(--glass-fill); border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow), var(--glass-edge);
+}
+.skills-group { background: rgba(255,255,255,.05); border: 1px solid var(--glass-border); border-radius: 16px; }
+
+/* Projects */
+.project-card {
+  background: var(--glass-fill); border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow), var(--glass-edge);
+}
+.project-card:hover, .project-card:focus-within {
+  border-color: rgba(229,9,20,.75);
+  box-shadow: 0 18px 50px rgba(0,0,0,.5), 0 0 28px rgba(229,9,20,.22), var(--glass-edge);
+}
+.project-card p { color: #d2d2d2; }
+.tool-tags li { background: rgba(255,255,255,.07); border-color: var(--glass-border); }
+
+/* Contact */
+.contact-box {
+  background: var(--glass-fill); border: 1px solid var(--glass-border); border-radius: 16px;
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow), var(--glass-edge);
+}
+.contact-box p { color: #b5b5b5; }
+.contact-form {
+  padding: 1.5rem; border-radius: 24px;
+  background: var(--glass-fill); border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow), var(--glass-edge);
+}
+.contact-form input, .contact-form textarea {
+  background: rgba(255,255,255,.07); border: 1px solid var(--glass-border); border-radius: 12px; outline: none;
+}
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: #9a9a9a; }
+.contact-form input:focus, .contact-form textarea:focus { border-color: rgba(229,9,20,.8); box-shadow: 0 0 0 3px rgba(229,9,20,.2); }
+.contact-form button { border-radius: 12px; }
+
+@media (max-width: 768px) {
+  :root { --glass-blur: blur(12px) saturate(140%); }
+  .nav-links { background: rgba(15,15,15,.94); border-bottom: 1px solid var(--glass-border); } /* no nested blur */
+  .about-content { padding: 1.5rem; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .navbar { background: rgba(13,13,13,.95); }
+  .about-content, .project-card, .contact-box, .contact-form, .image-wrapper::before { background: rgba(28,28,28,.92); }
+}
+@media (prefers-reduced-motion: reduce) { .circle, .square { animation: none; } }
