@@ -11,10 +11,14 @@ const About = ({ content }) => {
                 <h3 className="about-tagline">{content.tagline}</h3>
 
                 <div className="skills-section">
-                    <h4>Skills & Expertise</h4>
-                    <ul>{content.skills.map((s) => <li key={s}>{s}</li>)}</ul>
-                    <h4>Tools I Use</h4>
-                    <ul>{content.tools.map((t) => <li key={t}>{t}</li>)}</ul>
+                    <div className="skills-group">
+                        <h4>Skills & Expertise</h4>
+                        <ul>{content.skills.map((s) => <li key={s}>{s}</li>)}</ul>
+                    </div>
+                    <div className="skills-group">
+                        <h4>Tools I Use</h4>
+                        <ul>{content.tools.map((t) => <li key={t}>{t}</li>)}</ul>
+                    </div>
                 </div>
             </div>
         </section>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import './ProfilePictureRotator.css';
 
-const ProfilePictureRotator = ({ images }) => {
+const ProfilePictureRotator = ({ images, alt = 'Profile' }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ const ProfilePictureRotator = ({ images }) => {
     
       <img
         src={images[currentIndex % images.length]}
-        alt="Profile"
+        alt={alt}
         className="fade-in hero-image"
       />
 
