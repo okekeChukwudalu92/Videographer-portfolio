@@ -7,7 +7,6 @@ import Projects from './component/Projects';
 import Contact from './component/Contact';
 import { usePortfolio } from './hooks/usePortfolio';
 import './App.css'
-import './glass.css'
 
 function App() {
   const { content, projects, photos } = usePortfolio();
